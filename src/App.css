@@ -1,0 +1,150 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f4f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a18;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #1a1a18;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  background: #e8e6e0;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.tab {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.15s;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1a1a18;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.scores {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.score-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  border-radius: 10px;
+  border: 0.5px solid #ddd;
+  padding: 12px 8px;
+}
+
+.score-card .label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.score-card .value {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.score-card.x .value { color: #534AB7; }
+.score-card.o .value { color: #0F6E56; }
+.score-card.draw .value { color: #888; }
+
+.status {
+  font-size: 15px;
+  color: #555;
+  height: 22px;
+  transition: opacity 0.2s;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 300px;
+}
+
+.board--thinking { opacity: 0.7; pointer-events: none; }
+
+.cell {
+  aspect-ratio: 1;
+  background: #fff;
+  border: 0.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 2.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, border-color 0.1s, transform 0.08s;
+  color: #1a1a18;
+}
+
+.cell:hover:not(.taken) {
+  background: #f0efea;
+  border-color: #bbb;
+}
+
+.cell:active:not(.taken) { transform: scale(0.96); }
+.cell.taken { cursor: default; }
+.cell.x-mark { color: #534AB7; }
+.cell.o-mark { color: #0F6E56; }
+.cell.winner {
+  background: #EEEDFE;
+  border-color: #7F77DD;
+}
+
+.reset-btn {
+  margin-top: 0.5rem;
+  padding: 8px 28px;
+  border-radius: 8px;
+  border: 0.5px solid #ccc;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  transition: background 0.1s, color 0.1s;
+}
+
+.reset-btn:hover {
+  background: #fff;
+  color: #1a1a18;
+}
